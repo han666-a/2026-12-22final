@@ -1,0 +1,53 @@
+[
+    {
+        "id": "mqtt_in_dist",
+        "type": "mqtt in",
+        "z": "tab_parking_main",
+        "name": "接收倒車距離",
+        "topic": "D1546586/aita/esp32/parking/distance",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "mqtt_broker_clearsky",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 160,
+        "wires": [
+            [
+                "func_extract_dist",
+                "func_extract_level",
+                "debug_raw"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt_broker_clearsky",
+        "type": "mqtt-broker",
+        "name": "Course Broker",
+        "broker": "mqtt.clearsky.idv.tw",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    }
+]
